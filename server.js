@@ -33,7 +33,7 @@ const server = createServer(app);
 //CORS configuration
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://skill-swap-frontend-sigma.vercel.app"
+  "https://skillswap-backend-v4s4.onrender.com/"
 ];
 
 app.use(cors({

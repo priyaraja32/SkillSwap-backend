@@ -5,7 +5,7 @@ import jwt from "jsonwebtoken";
 // register
 export const register = async (req, res) => {
   try {
-    const { name, email, password, role, location, about, offers, needs } = req.body;
+    const { name, email, password, role, location, about, offers, needs, avatar } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -23,17 +23,18 @@ export const register = async (req, res) => {
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-
-    await User.create({
-      name,
-      email,
-      password:  hashedPassword,
-      role:      role     || "Skill Swapper",
-      location:  location || "India",
-      about:     about    || "",
-      offers:    offers   || [],
-      needs:     needs    || [],
-    });
+    
+await User.create({
+  name,
+  email,
+  password:  hashedPassword,
+  role:      role     || "Skill Swapper",
+  location:  location || "India",
+  about:     about    || "",
+  offers:    offers   || [],
+  needs:     needs    || [],
+  avatar:    avatar   || `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 70) + 1}`,
+});
 
     res.status(201).json({
       success: true,
