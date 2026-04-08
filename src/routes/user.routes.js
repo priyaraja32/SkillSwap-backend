@@ -6,6 +6,7 @@ import {
   updateProfile,
   getUserById,
   changePassword, 
+  deleteUser,  
 } from "../controllers/user.controller.js";
 
 const router = express.Router();
@@ -20,6 +21,7 @@ router.get("/me", auth, getMyProfile);
 router.put("/me", auth, updateProfile);
 router.get("/:id", auth, getUserById);
 router.put("/me",              auth, updateProfile);      // Settings save
-router.put("/change-password", auth, changePassword);   
+router.put("/change-password", auth, changePassword); 
+router.delete("/:id", auth, deleteUser);    
 
 export default router;

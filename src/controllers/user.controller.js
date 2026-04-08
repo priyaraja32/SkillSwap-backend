@@ -117,3 +117,19 @@ export const changePassword = async (req, res) => {
     return errorResponse(res, "Server error");
   }
 };
+
+// Delete User
+export const deleteUser = async (req, res) => {
+  try {
+    await User.findByIdAndDelete(req.params.id);
+    res.json({ 
+      success: true, 
+      message: "User deleted successfully" 
+    });
+  } catch (error) {
+    res.status(500).json({ 
+      success: false, 
+      message: error.message 
+    });
+  }
+};
