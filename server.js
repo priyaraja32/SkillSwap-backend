@@ -54,7 +54,7 @@ app.use(cors({
 app.use(express.json({ limit: "5mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-//socket.io setup
+//socket.io setuphttps://skill-swap-frontend-sigma.vercel.app
 const io = new Server(server, {
   cors: {
     origin: allowedOrigins,
